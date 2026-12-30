@@ -10,7 +10,7 @@ export function InfosSeite() {
 
       <h2>Woher die Zahlen kommen</h2>
       <p>Es sind gerundete Richtwerte, vor allem von der Deutschen Gesellschaft für Ernährung, der DKV und den Helios Kliniken. Sorte und Zubereitung machen einen Unterschied. Bei Hülsenfrüchten weichen die Quellen stark voneinander ab.</p>
-      <p>Nudeln, Reis und Hülsenfrüchte wiegst du gekocht, Haferflocken und Müsli trocken.</p>
+      <p>Nudeln, Reis, Couscous, Quinoa, Haferflocken und Müsli wiegst du trocken, also vor dem Kochen. Bei Hülsenfrüchten hast du unter „Genau eintragen“ die Wahl zwischen trocken und gekocht. Aus der Dose zählen sie als gekocht, abgetropft gewogen. Die Kacheln rechnen mit gekochten Hülsenfrüchten.</p>
 
       <h2>Deine Daten</h2>
       <p>Alles bleibt auf diesem Gerät. Es gibt kein Konto und kein Tracking. Wenn du im Browser die Websitedaten löschst, sind auch deine Einträge gelöscht.</p>
