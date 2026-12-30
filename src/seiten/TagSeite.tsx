@@ -1,0 +1,103 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useRef, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router'
+import { Aehre } from '../komponenten/Aehre'
+import { GenauDialog } from '../komponenten/GenauDialog'
+import { Symbol } from '../komponenten/Symbol'
+import { useHeute } from '../komponenten/useHeute'
+import { formatiereTag, istTag, type Tag } from '../daten/kalender'
+import { finde, GRUPPEN, KACHELN } from '../daten/lebensmittel'
+import { alsText, berechne, entferne, ladeTag, nimmZurueck, summe, trageKachelEin, ZIEL, zuspruch } from '../daten/tagebuch'
+
+export function HeuteSeite() {
+  const heute = useHeute()
+  // Der Schlüssel setzt um Mitternacht alles zurück, auch einen noch offenen Dialog.
+  return <Tagesansicht key={heute} tag={heute} istHeute />
+}
+
+/** Ein früherer Tag aus dem Verlauf, zum Ansehen und Nachtragen. */
+export function FruehererTagSeite() {
+  const { tag } = useParams()
+  const heute = useHeute()
+  if (!istTag(tag) || tag >= heute) return <Navigate to="/" replace />
+  return <Tagesansicht key={tag} tag={tag} />
+}
+
+function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean }) {
+  const eintraege = useLiveQuery(() => ladeTag(tag), [tag])
+  const [dialogOffen, setDialogOffen] = useState(false)
+  const [standSichtbar, setStandSichtbar] = useState(true)
+  const stand = useRef<HTMLHeadingElement>(null)
+  const geladen = eintraege !== undefined
+
+  useEffect(() => {
+    if (!stand.current) return
+    const waechter = new IntersectionObserver(([e]) => setStandSichtbar(e?.isIntersecting ?? true))
+    waechter.observe(stand.current)
+    return () => waechter.disconnect()
+  }, [geladen])
+
+  if (!eintraege) return null
+  const gramm = Math.round(summe(eintraege))
+
+  return (
+    <>
+      <section className="tafel">
+        <p>{istHeute && 'Heute, '}{formatiereTag(tag, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <h1 ref={stand} aria-live="polite">{gramm} von {ZIEL} g</h1>
+        <Aehre eintraege={eintraege} />
+        <p>{zuspruch(gramm)}</p>
+      </section>
+
+      <div className="aktionsleiste">
+        {!standSichtbar && <strong aria-hidden="true">{gramm} von {ZIEL} g</strong>}
+        <button type="button" onClick={() => setDialogOffen(true)}>Genau eintragen</button>
+      </div>
+
+      {!istHeute && <p className="zurueck"><Link to="/verlauf">Zurück zum Verlauf</Link></p>}
+
+      {GRUPPEN.map((g) => (
+        <section key={g.id} className={`gruppe g-${g.id}`} aria-labelledby={`${g.id}-titel`}>
+          <h2 id={`${g.id}-titel`}>{g.name}</h2>
+          <div className="kacheln">
+            {KACHELN.map((k) => {
+              const lebensmittel = finde(k.lebensmittelId)
+              if (lebensmittel?.gruppe !== g.id) return null
+              const anzahl = eintraege.filter((e) => e.kachelId === k.id).length
+              return (
+                <div key={k.id} className={anzahl > 0 ? 'kachel gewaehlt' : 'kachel'}>
+                  <button type="button" className="plus" onClick={() => void trageKachelEin(tag, k)}>
+                    <strong>{k.name}</strong>
+                    <span>{k.portion}, {`${k.gramm}\u00A0g`}</span>
+                    <span className="wert">+{alsText(berechne(lebensmittel, k.gramm))} g</span>
+                  </button>
+                  {anzahl > 0 && (
+                    <button type="button" className="weniger" aria-label={`Eine Portion ${k.name} zurücknehmen, ${anzahl} eingetragen`} onClick={() => void nimmZurueck(tag, k.id)}>
+                      <Symbol name="minus" /><span aria-hidden="true">{anzahl}×</span>
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      ))}
+
+      {eintraege.length > 0 && (
+        <section>
+          <h2>Eingetragen</h2>
+          <ul className="liste">
+            {eintraege.map((e) => (
+              <li key={e.id} className={`g-${e.gruppe}`}>
+                <span><strong>{e.name}</strong><small>{alsText(e.gramm)} g, davon {alsText(e.ballaststoffe)} g Ballaststoffe</small></span>
+                <button type="button" className="zweit" aria-label={`${e.name}, ${alsText(e.gramm)} g entfernen`} onClick={() => { if (e.id !== undefined) void entferne(e.id) }}>Entfernen</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {dialogOffen && <GenauDialog tag={tag} onSchliessen={() => setDialogOffen(false)} />}
+    </>
+  )
+}
