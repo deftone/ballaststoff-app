@@ -7,14 +7,14 @@ import { GenauDialog } from '../komponenten/GenauDialog'
 import { Symbol } from '../komponenten/Symbol'
 import { useHeute } from '../komponenten/useHeute'
 import { trageMitAbzeichen, type Abzeichen } from '../daten/abzeichen'
-import { formatiereTag, istTag, type Tag } from '../daten/kalender'
+import { formatiereTag, istTag, plusTage, type Tag } from '../daten/kalender'
 import { finde, GRUPPEN, KACHELN } from '../daten/lebensmittel'
 import { alsText, berechne, entferne, ganzeGramm, ladeTag, nimmZurueck, trageKachelEin, ZIEL, zuspruch } from '../daten/tagebuch'
 
 export function HeuteSeite() {
   const heute = useHeute()
   // Der Schlüssel setzt um Mitternacht alles zurück, auch einen noch offenen Dialog.
-  return <Tagesansicht key={heute} tag={heute} istHeute />
+  return <Tagesansicht key={heute} tag={heute} heute={heute} />
 }
 
 /** Ein früherer Tag aus dem Verlauf, zum Ansehen und Nachtragen. */
@@ -22,10 +22,12 @@ export function FruehererTagSeite() {
   const { tag } = useParams()
   const heute = useHeute()
   if (!istTag(tag) || tag >= heute) return <Navigate to="/" replace />
-  return <Tagesansicht key={tag} tag={tag} />
+  return <Tagesansicht key={tag} tag={tag} heute={heute} />
 }
 
-function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean }) {
+function Tagesansicht({ tag, heute }: { tag: Tag; heute: Tag }) {
+  const istHeute = tag === heute
+  const gestern = plusTage(heute, -1)
   const eintraege = useLiveQuery(() => ladeTag(tag), [tag])
   const [dialogOffen, setDialogOffen] = useState(false)
   const [neueAbzeichen, setNeueAbzeichen] = useState<Abzeichen[]>([])
@@ -52,7 +54,7 @@ function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean 
   return (
     <>
       <section className="tafel">
-        <p>{istHeute && 'Heute, '}{formatiereTag(tag, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <p>{istHeute && 'Heute, '}{tag === gestern && 'Gestern, '}{formatiereTag(tag, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 ref={stand} aria-live="polite">{gramm} von {ZIEL} g</h1>
         <Aehre eintraege={eintraege} />
         <p>{zuspruch(gramm)}</p>
@@ -63,7 +65,9 @@ function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean 
         <button type="button" onClick={() => setDialogOffen(true)}>Genau eintragen</button>
       </div>
 
-      {!istHeute && <p className="zurueck"><Link to="/verlauf">Zurück zum Verlauf</Link></p>}
+      <p className="zurueck">
+        {istHeute ? <Link to={`/tag/${gestern}`}>Gestern nachtragen</Link> : <Link to="/verlauf">Zurück zum Verlauf</Link>}
+      </p>
 
       {GRUPPEN.map((g) => (
         <section key={g.id} className={`gruppe g-${g.id}`} aria-labelledby={`${g.id}-titel`}>

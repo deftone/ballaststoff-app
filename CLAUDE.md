@@ -28,6 +28,7 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 - Serie und Abzeichen: motivieren ohne Druck. Die App lobt, was da ist, und kommentiert nie, was fehlt. Keine Tagesserie, keine Belohnung für mehr als 30 g, keine Meldung am Ende einer Serie.
 - Kein „dir fehlen noch …“ und keine Prozentwerte bei offenen Abzeichen. Ein Hinweis kommt nur direkt nach einem Eintrag, nie beim Öffnen und nie, wenn ein Abzeichen verschwindet.
 - Serien und Abzeichen werden immer aus den Einträgen berechnet und nie gespeichert, damit Nachträge sofort wirken.
+- Reihenfolge im Verlauf: Woche, heute und gestern, Abzeichen, frühere Tage. Die Abzeichen sind nur ein Extra und dürfen das Eintragen nicht verdrängen.
 - Wiederherstellen ersetzt, statt zusammenzuführen: Die IDs sind nur fortlaufende Nummern, Einträge würden doppelt zählen.
 - Keine Erinnerung ans Sichern, das ist hier nicht wichtig genug.
 - Sicherung und Wiederherstellen sind auf Android und auf einem iPad erprobt, auf einem iPhone noch nicht (Stand 31.12.2026).
