@@ -1,10 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
+import { AbzeichenHinweis } from '../komponenten/AbzeichenHinweis'
 import { Aehre } from '../komponenten/Aehre'
 import { GenauDialog } from '../komponenten/GenauDialog'
 import { Symbol } from '../komponenten/Symbol'
 import { useHeute } from '../komponenten/useHeute'
+import { trageMitAbzeichen, type Abzeichen } from '../daten/abzeichen'
 import { formatiereTag, istTag, type Tag } from '../daten/kalender'
 import { finde, GRUPPEN, KACHELN } from '../daten/lebensmittel'
 import { alsText, berechne, entferne, ganzeGramm, ladeTag, nimmZurueck, trageKachelEin, ZIEL, zuspruch } from '../daten/tagebuch'
@@ -26,6 +28,8 @@ export function FruehererTagSeite() {
 function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean }) {
   const eintraege = useLiveQuery(() => ladeTag(tag), [tag])
   const [dialogOffen, setDialogOffen] = useState(false)
+  const [neueAbzeichen, setNeueAbzeichen] = useState<Abzeichen[]>([])
+  const schliesseHinweis = useCallback(() => setNeueAbzeichen([]), [])
   const [standSichtbar, setStandSichtbar] = useState(true)
   const stand = useRef<HTMLHeadingElement>(null)
   const geladen = eintraege !== undefined
@@ -36,6 +40,11 @@ function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean 
     waechter.observe(stand.current)
     return () => waechter.disconnect()
   }, [geladen])
+
+  async function trage(eintragen: () => Promise<void>) {
+    const neue = await trageMitAbzeichen(eintragen)
+    if (neue.length > 0) setNeueAbzeichen(neue)
+  }
 
   if (!eintraege) return null
   const gramm = ganzeGramm(eintraege)
@@ -66,7 +75,7 @@ function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean 
               const anzahl = eintraege.filter((e) => e.kachelId === k.id).length
               return (
                 <div key={k.id} className={anzahl > 0 ? 'kachel gewaehlt' : 'kachel'}>
-                  <button type="button" className="plus" onClick={() => void trageKachelEin(tag, k)}>
+                  <button type="button" className="plus" onClick={() => void trage(() => trageKachelEin(tag, k))}>
                     <strong>{k.name}</strong>
                     <span>{k.portion}, {`${k.gramm}\u00A0g`}</span>
                     <span className="wert">+{alsText(berechne(lebensmittel, k.gramm))} g</span>
@@ -97,7 +106,8 @@ function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean 
         </section>
       )}
 
-      {dialogOffen && <GenauDialog tag={tag} onSchliessen={() => setDialogOffen(false)} />}
+      <AbzeichenHinweis neue={neueAbzeichen} onSchliessen={schliesseHinweis} />
+      {dialogOffen && <GenauDialog tag={tag} trage={trage} onSchliessen={() => setDialogOffen(false)} />}
     </>
   )
 }

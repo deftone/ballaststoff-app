@@ -16,6 +16,7 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 - `src/daten/tagebuch.ts`: Rechnen, Eintragen, Zurücknehmen, Verlauf. Dazu gehört `tagebuch.test.ts`
 - `src/daten/db.ts`: Datenbank. Änderungen an Tabellen immer als neue `version()`, sonst gehen Daten auf den Handys verloren
 - `src/daten/serie.ts`: Wochenstand und Wochenserie, nur berechnet. Anzeige in `src/komponenten/Wochenstand.tsx`
+- `src/daten/abzeichen.ts`: Liste der Abzeichen mit Bedingung und Bild, dazu der Vergleich vor und nach dem Eintragen. Ein neues Abzeichen braucht nur einen Eintrag dort und einen Fall im Test. Gezeichnet in `src/komponenten/AbzeichenBild.tsx`
 - `src/daten/sicherung.ts`: Sicherung als JSON erstellen, prüfen, wiederherstellen (ersetzt alles). Neue Tabellen dort ergänzen, ein Test achtet darauf
 - `src/daten/datei.ts`: Datei herausgeben, auf iOS über das Teilen-Menü, sonst als Download
 - `src/daten/kalender.ts`: Tage als Text „2026-12-30“, gerechnet in UTC
@@ -24,8 +25,9 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 
 ## Entscheidungen
 
-- Serie: motivieren ohne Druck. Die App lobt, was da ist, und kommentiert nie, was fehlt. Keine Tagesserie, keine Belohnung für mehr als 30 g, keine Meldung am Ende einer Serie.
-- Serien werden immer aus den Einträgen berechnet und nie gespeichert, damit Nachträge sofort wirken.
+- Serie und Abzeichen: motivieren ohne Druck. Die App lobt, was da ist, und kommentiert nie, was fehlt. Keine Tagesserie, keine Belohnung für mehr als 30 g, keine Meldung am Ende einer Serie.
+- Kein „dir fehlen noch …“ und keine Prozentwerte bei offenen Abzeichen. Ein Hinweis kommt nur direkt nach einem Eintrag, nie beim Öffnen und nie, wenn ein Abzeichen verschwindet.
+- Serien und Abzeichen werden immer aus den Einträgen berechnet und nie gespeichert, damit Nachträge sofort wirken.
 - Wiederherstellen ersetzt, statt zusammenzuführen: Die IDs sind nur fortlaufende Nummern, Einträge würden doppelt zählen.
 - Keine Erinnerung ans Sichern, das ist hier nicht wichtig genug.
 - Das Teilen-Menü auf iOS ist noch nicht auf einem echten iPhone erprobt (Stand 31.12.2026).

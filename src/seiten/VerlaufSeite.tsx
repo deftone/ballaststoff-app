@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
+import { AbzeichenBereich } from '../komponenten/AbzeichenBereich'
 import { useHeute } from '../komponenten/useHeute'
 import { Wochenstand } from '../komponenten/Wochenstand'
 import { db } from '../daten/db'
@@ -20,6 +21,8 @@ export function VerlaufSeite() {
     <>
       <h1>Verlauf</h1>
       <Wochenstand eintraege={alle} heute={heute} />
+      <AbzeichenBereich eintraege={alle} />
+      <h2>Tage</h2>
       <p>Tippe einen Tag an, um ihn anzusehen oder etwas nachzutragen.</p>
       <ul className="tage">
         {tage.map((t) => {

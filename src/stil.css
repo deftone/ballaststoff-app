@@ -92,6 +92,25 @@ dialog h2 { margin-top: 0; }
 .punkte .geschafft path { stroke: var(--auf-petrol); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .punkte .heute { color: var(--text); font-weight: 750; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2rem; }
 
+.abzeichen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: .75rem; }
+.datum { white-space: nowrap; }
+.abzeichen li { display: flex; align-items: center; gap: 1rem; line-height: 1.3; }
+.abzeichen small { display: block; line-height: 1.35; }
+.abzeichenbild { flex: none; width: 3.5rem; height: 3.5rem; fill: none; stroke: var(--leise); stroke-width: 1.2; stroke-linecap: round; }
+.offene .abzeichenbild { stroke-dasharray: 2 2; }
+.erreicht .linie { stroke-width: 2; }
+.erreicht .teil { fill: var(--k); stroke: none; }
+.offene summary { display: flex; align-items: center; gap: .6rem; min-height: 3rem; margin: .75rem 0; font-weight: 650; color: var(--petrol); cursor: pointer; }
+.offene summary::-webkit-details-marker { display: none; }
+.offene summary::before { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(-45deg); }
+.offene[open] summary::before { transform: rotate(45deg); }
+
+/* Klebt über der unteren Leiste. Sein Platz ist am Ende der Seite, deshalb verrutscht beim Tippen nichts. */
+.abzeichenhinweis { position: sticky; bottom: calc(5.5rem + env(safe-area-inset-bottom)); z-index: 1; }
+.abzeichenhinweis > div { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; padding: .5rem .5rem .5rem 1rem; line-height: 1.3; background: var(--flaeche); border: 2px solid var(--petrol); border-radius: .75rem; }
+.abzeichenhinweis span { flex: 1; }
+.abzeichenhinweis button { flex: none; min-height: 3rem; padding-inline: .75rem; }
+
 .tage { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--linie); }
 .tage a { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; padding: 1rem 0; border-top: 1px solid var(--linie); color: var(--text); text-decoration: none; }
 .balken { grid-column: 1 / -1; display: flex; gap: 2px; height: .8rem; border-radius: .4rem; overflow: hidden; background: light-dark(#e6edef, #22343a); }

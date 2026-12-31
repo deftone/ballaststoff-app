@@ -4,7 +4,14 @@ import { alsText, berechne, liesGramm, trageEin } from '../daten/tagebuch'
 import type { Tag } from '../daten/kalender'
 import { Dialog } from './Dialog'
 
-export function GenauDialog({ tag, onSchliessen }: { tag: Tag; onSchliessen: () => void }) {
+interface Props {
+  tag: Tag
+  /** Führt das Eintragen aus und meldet neue Abzeichen. */
+  trage: (eintragen: () => Promise<void>) => Promise<void>
+  onSchliessen: () => void
+}
+
+export function GenauDialog({ tag, trage, onSchliessen }: Props) {
   const [auswahl, setAuswahl] = useState('')
   const [menge, setMenge] = useState('')
   const [fehler, setFehler] = useState<string>()
@@ -16,7 +23,7 @@ export function GenauDialog({ tag, onSchliessen }: { tag: Tag; onSchliessen: () 
     if (!lebensmittel) return setFehler('Bitte wähle ein Lebensmittel.')
     if (gramm === undefined) return setFehler('Bitte gib die Menge in Gramm ein, zum Beispiel 100.')
     try {
-      await trageEin(tag, lebensmittel, gramm)
+      await trage(() => trageEin(tag, lebensmittel, gramm))
       onSchliessen()
     } catch {
       setFehler('Das Speichern hat nicht geklappt. Lade die App neu und versuche es noch einmal.')
