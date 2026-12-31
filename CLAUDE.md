@@ -36,3 +36,14 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 ## Prüfen
 
 Vor jedem Commit: `npm test` und `npm run build`. Ein Push auf `main` veröffentlicht sofort.
+
+## Stand (31.12.2026)
+
+Fertig und veröffentlicht: Sicherung und Wiederherstellen, Wochenserie, Abzeichen, „Gestern nachtragen“, Nachfrage nach neuer Version bei der Rückkehr in die App.
+
+Offen:
+- Am 1. und 2. Januar 2027 wird die App im Alltag getestet, danach eventuell die Abzeichen anpassen.
+- Auf einem echten Android prüfen, ob „Neue Version verfügbar“ bei der Rückkehr aus dem Hintergrund erscheint. Bisher nur im Browser nachgestellt.
+- Sicherung auf einem iPhone testen.
+
+Stolperfalle: Wird die App ganz geschlossen, nachdem sie ein Update geladen hat, startet sie ohne Frage in der neuen Version. Ob ein Update da ist, zeigt nur die Neuerung selbst.
