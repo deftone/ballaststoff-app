@@ -30,7 +30,7 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 - Serien und Abzeichen werden immer aus den Einträgen berechnet und nie gespeichert, damit Nachträge sofort wirken.
 - Wiederherstellen ersetzt, statt zusammenzuführen: Die IDs sind nur fortlaufende Nummern, Einträge würden doppelt zählen.
 - Keine Erinnerung ans Sichern, das ist hier nicht wichtig genug.
-- Das Teilen-Menü auf iOS ist noch nicht auf einem echten iPhone erprobt (Stand 31.12.2026).
+- Sicherung und Wiederherstellen sind auf Android und auf einem iPad erprobt, auf einem iPhone noch nicht (Stand 31.12.2026).
 
 ## Prüfen
 
