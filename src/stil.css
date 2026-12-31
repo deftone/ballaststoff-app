@@ -81,6 +81,17 @@ dialog { width: min(26rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
 dialog::backdrop { background: rgb(0 0 0 / .5); }
 dialog h2 { margin-top: 0; }
 
+.woche { margin-bottom: 1.5rem; }
+.woche p { margin: 0; }
+.wochenzeile { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-bottom: .5rem; }
+.punkte { display: flex; gap: .3rem; }
+.punkte > span { display: grid; justify-items: center; gap: .2rem; font-size: 1rem; line-height: 1.2; color: var(--leise); }
+.punkte svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: var(--leise); stroke-width: 1.5; }
+.punkte .eingetragen circle { fill: light-dark(#bdd5dc, #365560); }
+.punkte .geschafft circle { fill: var(--petrol); stroke: var(--petrol); }
+.punkte .geschafft path { stroke: var(--auf-petrol); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.punkte .heute { color: var(--text); font-weight: 750; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2rem; }
+
 .tage { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--linie); }
 .tage a { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; padding: 1rem 0; border-top: 1px solid var(--linie); color: var(--text); text-decoration: none; }
 .balken { grid-column: 1 / -1; display: flex; gap: 2px; height: .8rem; border-radius: .4rem; overflow: hidden; background: light-dark(#e6edef, #22343a); }

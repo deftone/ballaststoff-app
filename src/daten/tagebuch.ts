@@ -3,6 +3,8 @@ import type { Tag } from './kalender'
 import { finde, type Kachel, type Lebensmittel } from './lebensmittel'
 
 export const ZIEL = 30
+/** Ab so vielen Tagen mit 30 g zählt eine Woche als geschafft. */
+export const TAGE_PRO_WOCHE = 5
 const MAX_GRAMM = 2000
 
 export function berechne(lebensmittel: Lebensmittel, gramm: number): number {
@@ -11,6 +13,11 @@ export function berechne(lebensmittel: Lebensmittel, gramm: number): number {
 
 export function summe(eintraege: Eintrag[]): number {
   return eintraege.reduce((s, e) => s + e.ballaststoffe, 0)
+}
+
+/** Die Tagessumme in ganzen Gramm. Anzeige, Serie und Abzeichen nutzen dieselbe Rundung, damit „30 von 30 g“ immer zählt. */
+export function ganzeGramm(eintraege: Eintrag[]): number {
+  return Math.round(summe(eintraege))
 }
 
 /** Für die Anzeige: höchstens eine Stelle nach dem Komma, denn genauer sind die Richtwerte nicht. */

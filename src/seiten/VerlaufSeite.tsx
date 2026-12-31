@@ -1,21 +1,25 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
 import { useHeute } from '../komponenten/useHeute'
+import { Wochenstand } from '../komponenten/Wochenstand'
+import { db } from '../daten/db'
 import { formatiereTag, plusTage } from '../daten/kalender'
 import { GRUPPEN } from '../daten/lebensmittel'
-import { ladeVerlauf, summe, ZIEL } from '../daten/tagebuch'
+import { ganzeGramm, ladeVerlauf, summe, ZIEL } from '../daten/tagebuch'
 
 export function VerlaufSeite() {
   const heute = useHeute()
   const gestern = plusTage(heute, -1)
   const verlauf = useLiveQuery(() => ladeVerlauf(heute), [heute])
-  if (!verlauf) return null
+  const alle = useLiveQuery(() => db.eintraege.toArray())
+  if (!verlauf || !alle) return null
   // Gestern steht immer da, damit sich das Abendessen nachtragen lässt.
   const tage = verlauf[0]?.tag === gestern ? verlauf : [{ tag: gestern, eintraege: [] }, ...verlauf]
 
   return (
     <>
       <h1>Verlauf</h1>
+      <Wochenstand eintraege={alle} heute={heute} />
       <p>Tippe einen Tag an, um ihn anzusehen oder etwas nachzutragen.</p>
       <ul className="tage">
         {tage.map((t) => {
@@ -24,7 +28,7 @@ export function VerlaufSeite() {
             <li key={t.tag}>
               <Link to={`/tag/${t.tag}`}>
                 <span>{t.tag === gestern ? 'Gestern' : formatiereTag(t.tag, { weekday: 'short', day: 'numeric', month: 'long' })}</span>
-                <strong>{t.eintraege.length > 0 ? `${Math.round(gesamt)} g` : 'Nachtragen'}</strong>
+                <strong>{t.eintraege.length > 0 ? `${ganzeGramm(t.eintraege)} g` : 'Nachtragen'}</strong>
                 <span className="balken" aria-hidden="true">
                   {GRUPPEN.map((g) => {
                     const anteil = summe(t.eintraege.filter((e) => e.gruppe === g.id))

@@ -7,7 +7,7 @@ import { Symbol } from '../komponenten/Symbol'
 import { useHeute } from '../komponenten/useHeute'
 import { formatiereTag, istTag, type Tag } from '../daten/kalender'
 import { finde, GRUPPEN, KACHELN } from '../daten/lebensmittel'
-import { alsText, berechne, entferne, ladeTag, nimmZurueck, summe, trageKachelEin, ZIEL, zuspruch } from '../daten/tagebuch'
+import { alsText, berechne, entferne, ganzeGramm, ladeTag, nimmZurueck, trageKachelEin, ZIEL, zuspruch } from '../daten/tagebuch'
 
 export function HeuteSeite() {
   const heute = useHeute()
@@ -38,7 +38,7 @@ function Tagesansicht({ tag, istHeute = false }: { tag: Tag; istHeute?: boolean 
   }, [geladen])
 
   if (!eintraege) return null
-  const gramm = Math.round(summe(eintraege))
+  const gramm = ganzeGramm(eintraege)
 
   return (
     <>
