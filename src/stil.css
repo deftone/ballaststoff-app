@@ -28,10 +28,16 @@ p { margin: 0 0 1rem; }
 small { font-size: 1rem; color: var(--leise); }
 .symbol { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 
-button { font: inherit; font-weight: 650; min-height: 3.5rem; padding: .5rem 1.25rem; border: 2px solid transparent; border-radius: .75rem; background: var(--petrol); color: var(--auf-petrol); cursor: pointer; touch-action: manipulation; }
-.zweit { background: transparent; color: var(--text); border-color: var(--linie); }
+button, .knopf { font: inherit; font-weight: 650; min-height: 3.5rem; padding: .5rem 1.25rem; border: 2px solid transparent; border-radius: .75rem; background: var(--petrol); color: var(--auf-petrol); cursor: pointer; touch-action: manipulation; }
+.zweit, .knopf.zweit { background: transparent; color: var(--text); border-color: var(--linie); }
 .knopfzeile { display: flex; flex-wrap: wrap; gap: .75rem; }
 .knopfzeile > * { flex: 1 1 auto; }
+.knopfzeile + .meldung { margin-top: 1rem; }
+button:disabled { opacity: .6; }
+.knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+/* Das Dateifeld bleibt per Tastatur erreichbar, sichtbar ist nur der Knopf darum. */
+.knopf input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; }
+.knopf:focus-within { outline: 3px solid var(--petrol); outline-offset: 2px; }
 :focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; }
 
 /* Die Tafel mit der Ähre */
