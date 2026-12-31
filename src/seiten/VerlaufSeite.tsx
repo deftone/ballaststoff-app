@@ -20,7 +20,6 @@ export function VerlaufSeite() {
     <>
       <h1>Verlauf</h1>
       <Wochenstand eintraege={alle} heute={heute} />
-      <p>Tippe einen Tag an, um ihn anzusehen oder etwas nachzutragen.</p>
       {/* Heute und gestern stehen immer da, damit sich das Abendessen nachtragen lässt. */}
       <ul className="tage">
         <Tageszeile name="Heute" ziel="/" leer="Eintragen" eintraege={alle.filter((e) => e.tag === heute)} />
