@@ -29,7 +29,7 @@ describe('Abzeichen', () => {
 describe('Tage im Verlauf', () => {
   it('sind ohne Einstellung und bei ungültigen Werten sieben', () => {
     expect(ladeTageImVerlauf(testSpeicher())).toBe(7)
-    for (const wert of ['', '5', '0', '-1', 'quatsch']) expect(ladeTageImVerlauf(testSpeicher(wert))).toBe(7)
+    for (const wert of ['', '1', '4', '0', '-1', 'quatsch']) expect(ladeTageImVerlauf(testSpeicher(wert))).toBe(7)
   })
   it('merken sich jede Auswahl', () => {
     const speicher = testSpeicher()

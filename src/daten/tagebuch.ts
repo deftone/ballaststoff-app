@@ -1,6 +1,6 @@
 import { db, type AppDatenbank, type Eintrag } from './db'
 import type { TageImVerlauf } from './einstellungen'
-import { plusTage, type Tag } from './kalender'
+import { plusTage, tageAb, type Tag } from './kalender'
 import { finde, type Kachel, type Lebensmittel } from './lebensmittel'
 
 export const ZIEL = 30
@@ -61,16 +61,9 @@ export async function entferne(id: number, d: AppDatenbank = db): Promise<void> 
   await d.eintraege.delete(id)
 }
 
-export interface AlterTag {
-  tag: Tag
-  eintraege: Eintrag[]
-}
-
-/** Höchstens „anzahl“ Tage mit Einträgen vor gestern, der neueste zuerst. Heute und gestern zeigt der Verlauf extra. */
-export async function ladeVerlauf(heute: Tag, anzahl: TageImVerlauf, d: AppDatenbank = db): Promise<AlterTag[]> {
-  const tage = new Map<Tag, Eintrag[]>()
-  for (const e of await d.eintraege.where('tag').below(plusTage(heute, -1)).toArray()) tage.set(e.tag, [...(tage.get(e.tag) ?? []), e])
-  return [...tage].map(([tag, eintraege]) => ({ tag, eintraege })).sort((a, b) => b.tag.localeCompare(a.tag)).slice(0, anzahl)
+/** Die Tage im Verlauf, heute zuerst. Auch Tage ohne Einträge sind dabei, damit sie sich nachtragen lassen. */
+export function tageImVerlauf(heute: Tag, anzahl: TageImVerlauf): Tag[] {
+  return tageAb(plusTage(heute, 1 - anzahl), anzahl).reverse()
 }
 
 export function zuspruch(gramm: number): string {

@@ -1,5 +1,5 @@
-/** Wie viele frühere Tage der Verlauf zeigen kann. Ältere bleiben gespeichert und zählen für Serie und Abzeichen. */
-export const TAGE_AUSWAHL = [3, 7, 14] as const
+/** Wie viele Tage der Verlauf zeigen kann, heute und gestern mitgezählt. Ältere bleiben gespeichert und zählen für Serie und Abzeichen. */
+export const TAGE_AUSWAHL = [2, 3, 5, 7, 10, 14] as const
 
 export type TageImVerlauf = (typeof TAGE_AUSWAHL)[number]
 
