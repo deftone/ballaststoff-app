@@ -19,6 +19,8 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 - `src/daten/abzeichen.ts`: Liste der Abzeichen mit Bedingung und Bild, dazu der Vergleich vor und nach dem Eintragen. Ein neues Abzeichen braucht nur einen Eintrag dort und einen Fall im Test. Gezeichnet in `src/komponenten/AbzeichenBild.tsx`
 - `src/daten/sicherung.ts`: Sicherung als JSON erstellen, prüfen, wiederherstellen (ersetzt alles). Neue Tabellen dort ergänzen, ein Test achtet darauf
 - `src/daten/datei.ts`: Datei herausgeben, auf iOS über das Teilen-Menü, sonst als Download
+- `src/daten/einstellungen.ts`: wie viele frühere Tage der Verlauf zeigt und ob Abzeichen zu sehen sind. Liegt im `localStorage`, weil es nur die Anzeige betrifft. Auswahl in `VerlaufEinstellung.tsx` und `AbzeichenEinstellung.tsx` in `src/komponenten`
+- `src/seiten/EinstellungenSeite.tsx`: Verlauf, Abzeichen und Sicherung
 - `src/daten/kalender.ts`: Tage als Text „2026-12-30“, gerechnet in UTC
 - `src/seiten/TagSeite.tsx`: Hauptansicht, auch für frühere Tage
 - Ein Eintrag speichert seinen Ballaststoffwert mit. Neue Werte ändern alte Tage nicht.
@@ -29,6 +31,9 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 - Kein „dir fehlen noch …“ und keine Prozentwerte bei offenen Abzeichen. Ein Hinweis kommt nur direkt nach einem Eintrag, nie beim Öffnen und nie, wenn ein Abzeichen verschwindet.
 - Serien und Abzeichen werden immer aus den Einträgen berechnet und nie gespeichert, damit Nachträge sofort wirken.
 - Reihenfolge im Verlauf: Woche, heute und gestern, Abzeichen, frühere Tage. Die Abzeichen sind nur ein Extra und dürfen das Eintragen nicht verdrängen.
+- Einstellungen stehen auf einer eigenen Seite, erreichbar über das Symbol oben rechts im Kopf (Vorbild: My Hello Fresh App). „Infos“ enthält nur Infos und einen Link dorthin.
+- Unter „Frühere Tage“ stehen 3, 7 oder 14 Tage, voreingestellt sind 7. „Alle Tage“ gibt es bewusst nicht, das wäre zu viel. Heute und gestern kommen immer dazu, leere Tage zählen nicht mit. Ältere Tage bleiben gespeichert und zählen für Serie und Abzeichen.
+- Abzeichen lassen sich ganz ausblenden, im Verlauf und als Hinweis nach dem Eintragen. Voreingestellt sind sie sichtbar. Die Serie bleibt dabei stehen. Die Einstellung liegt im `localStorage` und ist nicht in der Sicherung.
 - Wiederherstellen ersetzt, statt zusammenzuführen: Die IDs sind nur fortlaufende Nummern, Einträge würden doppelt zählen.
 - Keine Erinnerung ans Sichern, das ist hier nicht wichtig genug.
 - Sicherung und Wiederherstellen sind auf Android und auf einem iPad erprobt, auf einem iPhone noch nicht (Stand 31.12.2026).
@@ -37,9 +42,11 @@ PWA zum Zählen von Ballaststoffen, Ziel 30 g pro Tag. React, TypeScript, Vite, 
 
 Vor jedem Commit: `npm test` und `npm run build`. Ein Push auf `main` veröffentlicht sofort.
 
-## Stand (31.12.2026)
+## Stand (01.01.2027)
 
 Fertig und veröffentlicht: Sicherung und Wiederherstellen, Wochenserie, Abzeichen, „Gestern nachtragen“, Nachfrage nach neuer Version bei der Rückkehr in die App.
+
+Ebenfalls veröffentlicht, auf einem echten Handy noch nicht erprobt: Seite „Einstellungen“ mit Verlauf, Abzeichen und Sicherung.
 
 Offen:
 - Am 1. und 2. Januar 2027 wird die App im Alltag getestet, danach eventuell die Abzeichen anpassen.

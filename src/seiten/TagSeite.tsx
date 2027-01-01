@@ -7,6 +7,7 @@ import { GenauDialog } from '../komponenten/GenauDialog'
 import { Symbol } from '../komponenten/Symbol'
 import { useHeute } from '../komponenten/useHeute'
 import { trageMitAbzeichen, type Abzeichen } from '../daten/abzeichen'
+import { ladeAbzeichenSichtbar } from '../daten/einstellungen'
 import { formatiereTag, istTag, plusTage, type Tag } from '../daten/kalender'
 import { finde, GRUPPEN, KACHELN } from '../daten/lebensmittel'
 import { alsText, berechne, entferne, ganzeGramm, ladeTag, nimmZurueck, trageKachelEin, ZIEL, zuspruch } from '../daten/tagebuch'
@@ -30,6 +31,7 @@ function Tagesansicht({ tag, heute }: { tag: Tag; heute: Tag }) {
   const gestern = plusTage(heute, -1)
   const eintraege = useLiveQuery(() => ladeTag(tag), [tag])
   const [dialogOffen, setDialogOffen] = useState(false)
+  const [abzeichenSichtbar] = useState(ladeAbzeichenSichtbar)
   const [neueAbzeichen, setNeueAbzeichen] = useState<Abzeichen[]>([])
   const schliesseHinweis = useCallback(() => setNeueAbzeichen([]), [])
   const [standSichtbar, setStandSichtbar] = useState(true)
@@ -45,7 +47,7 @@ function Tagesansicht({ tag, heute }: { tag: Tag; heute: Tag }) {
 
   async function trage(eintragen: () => Promise<void>) {
     const neue = await trageMitAbzeichen(eintragen)
-    if (neue.length > 0) setNeueAbzeichen(neue)
+    if (abzeichenSichtbar && neue.length > 0) setNeueAbzeichen(neue)
   }
 
   if (!eintraege) return null

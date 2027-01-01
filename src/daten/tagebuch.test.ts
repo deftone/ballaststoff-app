@@ -39,11 +39,17 @@ describe('Tag', () => {
     await entferne(rest[0]!.id!, d)
     expect(await ladeTag('2026-12-30', d)).toEqual([])
   })
-  it('beginnt jeden Tag leer, frühere Tage stehen im Verlauf', async () => {
+  it('beginnt jeden Tag leer, Tage vor gestern stehen im Verlauf', async () => {
     await trageKachelEin('2026-12-31', kachel('linsen'), d)
     await trageKachelEin('2026-12-29', kachel('muesli'), d)
     expect(await ladeTag('2027-01-01', d)).toEqual([])
-    expect((await ladeVerlauf('2027-01-01', d)).map((t) => t.tag)).toEqual(['2026-12-31', '2026-12-29'])
-    expect((await ladeVerlauf('2026-12-31', d)).map((t) => t.tag)).toEqual(['2026-12-29'])
+    expect((await ladeVerlauf('2027-01-02', 7, d)).map((t) => t.tag)).toEqual(['2026-12-31', '2026-12-29'])
+    expect((await ladeVerlauf('2027-01-01', 7, d)).map((t) => t.tag)).toEqual(['2026-12-29'])
+  })
+  it('zeigt im Verlauf höchstens so viele Tage wie eingestellt, die neuesten zuerst', async () => {
+    // Der 27. bleibt leer und zählt deshalb nicht mit.
+    for (const tag of ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-28', '2026-12-29']) await trageKachelEin(tag, kachel('muesli'), d)
+    expect((await ladeVerlauf('2026-12-31', 3, d)).map((t) => t.tag)).toEqual(['2026-12-29', '2026-12-28', '2026-12-26'])
+    expect(await ladeVerlauf('2026-12-31', 7, d)).toHaveLength(5)
   })
 })

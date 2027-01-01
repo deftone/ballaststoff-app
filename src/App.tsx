@@ -1,7 +1,8 @@
-import { Navigate, NavLink, Route, Routes, ScrollRestoration } from 'react-router'
+import { Link, Navigate, NavLink, Route, Routes, ScrollRestoration } from 'react-router'
 import { DatenbankHinweis } from './komponenten/DatenbankHinweis'
 import { Symbol, type SymbolName } from './komponenten/Symbol'
 import { UpdateHinweis } from './komponenten/UpdateHinweis'
+import { EinstellungenSeite } from './seiten/EinstellungenSeite'
 import { InfosSeite } from './seiten/InfosSeite'
 import { FruehererTagSeite, HeuteSeite } from './seiten/TagSeite'
 import { VerlaufSeite } from './seiten/VerlaufSeite'
@@ -15,6 +16,13 @@ const BEREICHE: { pfad: string; name: string; symbol: SymbolName }[] = [
 export function App() {
   return (
     <>
+      <header className="kopf">
+        <span className="marke">30 Gramm Ballaststoffe</span>
+        <Link to="/einstellungen" className="symbolknopf" aria-label="Einstellungen">
+          <Symbol name="einstellungen" />
+        </Link>
+      </header>
+
       <main>
         <DatenbankHinweis />
         <Routes>
@@ -22,6 +30,7 @@ export function App() {
           <Route path="/tag/:tag" element={<FruehererTagSeite />} />
           <Route path="/verlauf" element={<VerlaufSeite />} />
           <Route path="/infos" element={<InfosSeite />} />
+          <Route path="/einstellungen" element={<EinstellungenSeite />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

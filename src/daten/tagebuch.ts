@@ -1,5 +1,6 @@
 import { db, type AppDatenbank, type Eintrag } from './db'
-import type { Tag } from './kalender'
+import type { TageImVerlauf } from './einstellungen'
+import { plusTage, type Tag } from './kalender'
 import { finde, type Kachel, type Lebensmittel } from './lebensmittel'
 
 export const ZIEL = 30
@@ -65,11 +66,11 @@ export interface AlterTag {
   eintraege: Eintrag[]
 }
 
-/** Alle früheren Tage mit Einträgen, der neueste zuerst. */
-export async function ladeVerlauf(heute: Tag, d: AppDatenbank = db): Promise<AlterTag[]> {
+/** Höchstens „anzahl“ Tage mit Einträgen vor gestern, der neueste zuerst. Heute und gestern zeigt der Verlauf extra. */
+export async function ladeVerlauf(heute: Tag, anzahl: TageImVerlauf, d: AppDatenbank = db): Promise<AlterTag[]> {
   const tage = new Map<Tag, Eintrag[]>()
-  for (const e of await d.eintraege.where('tag').below(heute).toArray()) tage.set(e.tag, [...(tage.get(e.tag) ?? []), e])
-  return [...tage].map(([tag, eintraege]) => ({ tag, eintraege })).sort((a, b) => b.tag.localeCompare(a.tag))
+  for (const e of await d.eintraege.where('tag').below(plusTage(heute, -1)).toArray()) tage.set(e.tag, [...(tage.get(e.tag) ?? []), e])
+  return [...tage].map(([tag, eintraege]) => ({ tag, eintraege })).sort((a, b) => b.tag.localeCompare(a.tag)).slice(0, anzahl)
 }
 
 export function zuspruch(gramm: number): string {

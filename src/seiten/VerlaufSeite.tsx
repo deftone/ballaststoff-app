@@ -1,9 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { AbzeichenBereich } from '../komponenten/AbzeichenBereich'
 import { useHeute } from '../komponenten/useHeute'
 import { Wochenstand } from '../komponenten/Wochenstand'
 import { db, type Eintrag } from '../daten/db'
+import { ladeAbzeichenSichtbar, ladeTageImVerlauf } from '../daten/einstellungen'
 import { formatiereTag, plusTage } from '../daten/kalender'
 import { GRUPPEN } from '../daten/lebensmittel'
 import { ganzeGramm, ladeVerlauf, summe, ZIEL } from '../daten/tagebuch'
@@ -11,10 +13,12 @@ import { ganzeGramm, ladeVerlauf, summe, ZIEL } from '../daten/tagebuch'
 export function VerlaufSeite() {
   const heute = useHeute()
   const gestern = plusTage(heute, -1)
-  const verlauf = useLiveQuery(() => ladeVerlauf(heute), [heute])
+  // Umgestellt wird in den Einstellungen, beim Wechsel hierher wird neu gelesen.
+  const [abzeichenSichtbar] = useState(ladeAbzeichenSichtbar)
+  const [anzahl] = useState(ladeTageImVerlauf)
+  const frueher = useLiveQuery(() => ladeVerlauf(heute, anzahl), [heute, anzahl])
   const alle = useLiveQuery(() => db.eintraege.toArray())
-  if (!verlauf || !alle) return null
-  const frueher = verlauf.filter((t) => t.tag !== gestern)
+  if (!frueher || !alle) return null
 
   return (
     <>
@@ -26,7 +30,7 @@ export function VerlaufSeite() {
         <Tageszeile name="Gestern" ziel={`/tag/${gestern}`} leer="Nachtragen" eintraege={alle.filter((e) => e.tag === gestern)} />
       </ul>
 
-      <AbzeichenBereich eintraege={alle} />
+      {abzeichenSichtbar && <AbzeichenBereich eintraege={alle} />}
 
       {frueher.length > 0 && (
         <>
